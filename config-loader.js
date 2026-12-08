@@ -1,7 +1,9 @@
-// Shared config and session storage helpers for index.html and surprise.html.
+// Shared config, release timer gate, and session storage helpers for index.html and surprise.html.
 window.ForAnkuConfig = (() => {
   const STORY_UNLOCK_KEY = "anku-story-unlocked";
   const SURPRISE_UNLOCK_KEY = "anku-surprise-unlocked";
+  // Opens on Friday, 11 December 2026 at 7:25:00 PM IST (UTC+05:30).
+  const RELEASE_TIMESTAMP_MS = Date.parse("2026-12-11T19:25:00+05:30");
 
   function getSavedFlag(key) {
     try {
@@ -17,6 +19,65 @@ window.ForAnkuConfig = (() => {
     } catch (_) {
       // Ignore storage errors in restricted browsing contexts.
     }
+  }
+
+  function isReleased() {
+    return Date.now() >= RELEASE_TIMESTAMP_MS;
+  }
+
+  function initReleaseTimer(onReleased) {
+    const timerGate = document.getElementById("timerGate");
+    const daysEl = document.getElementById("timerDays");
+    const hoursEl = document.getElementById("timerHours");
+    const minutesEl = document.getElementById("timerMinutes");
+    const secondsEl = document.getElementById("timerSeconds");
+    let intervalId = null;
+    let released = false;
+
+    function completeRelease() {
+      if (released) return;
+      released = true;
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+      document.body.classList.remove("timer-locked");
+      if (timerGate) {
+        timerGate.hidden = true;
+      }
+      if (typeof onReleased === "function") {
+        onReleased();
+      }
+    }
+
+    function tick() {
+      const diff = RELEASE_TIMESTAMP_MS - Date.now();
+      if (diff <= 0) {
+        completeRelease();
+        return true;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      if (daysEl) daysEl.textContent = String(days);
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
+      return false;
+    }
+
+    if (tick()) return;
+
+    intervalId = setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !released) {
+        tick();
+      }
+    });
   }
 
   function parseEnvMap(envText) {
@@ -97,9 +158,11 @@ window.ForAnkuConfig = (() => {
   return {
     STORY_UNLOCK_KEY,
     SURPRISE_UNLOCK_KEY,
+    RELEASE_TIMESTAMP_MS,
+    isReleased,
+    initReleaseTimer,
     getSavedFlag,
     saveFlag,
     loadAppConfig,
   };
 })();
-

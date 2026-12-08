@@ -2,6 +2,8 @@
 const {
   STORY_UNLOCK_KEY,
   SURPRISE_UNLOCK_KEY,
+  isReleased,
+  initReleaseTimer,
   getSavedFlag,
   saveFlag,
   loadAppConfig,
@@ -22,6 +24,7 @@ function showVisibleReveals() {
 }
 
 function unlockStory() {
+  if (!isReleased()) return;
   document.body.classList.remove("locked");
   if (passwordGate) {
     passwordGate.hidden = true;
@@ -33,6 +36,7 @@ function unlockStory() {
 if (passwordForm) {
   passwordForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!isReleased()) return;
     const entered = passwordInput ? passwordInput.value.trim() : "";
     const { sitePassword } = await loadAppConfig();
 
@@ -56,11 +60,13 @@ if (passwordForm) {
   });
 }
 
-if (getSavedFlag(STORY_UNLOCK_KEY)) {
-  unlockStory();
-} else {
-  loadAppConfig();
-}
+initReleaseTimer(() => {
+  if (getSavedFlag(STORY_UNLOCK_KEY)) {
+    unlockStory();
+  } else {
+    loadAppConfig();
+  }
+});
 
 // A gentle, original Web Audio melody (no external music file or copyright issues).
 // Browsers require a tap before audio can start.

@@ -28,12 +28,21 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500}h1{font-si
 @media(max-width:700px){.top-nav{height:65px;padding:0 17px}.nav-links{display:none}.music-toggle{font-size:10px;padding:9px 11px}.hero{min-height:700px}.hero:before{width:420px;height:420px}.hero:after{width:560px;height:560px}.hero-copy{font-size:13px}.hero-footnote{margin-top:50px}.chapter,.memory-section,.promise-section{padding:78px 17px}.chapter-label{margin-bottom:35px;font-size:8px}.letter-card{padding:30px 23px}.letter-card h2{margin:35px 0 25px}.letter-body{font-size:15px;line-height:1.85}.postmark{font-size:7px}.memory-card{grid-template-columns:72px 1fr;gap:17px;padding:20px}.memory-date{width:70px;height:70px}.memory-date span{font-size:28px}.memory-date small{font-size:6px}.memory-copy h3{font-size:21px}.memory-copy p{font-size:12px}.memory-stamp{display:none}.photo-area{margin-top:70px}.photo-heading{display:block}.photo-hint{max-width:none}.photo-grid{gap:10px}.photo-frame{padding:7px 7px 12px}.photo-frame img,.photo-placeholder{height:125px}.photo-frame figcaption{font-size:10px;padding-top:9px}.photo-placeholder b{font-size:11px}.photo-placeholder small{font-size:7px}.promise-grid{grid-template-columns:1fr}.promise-card{min-height:0;padding:24px}.dream-section{padding:85px 22px}.countdown-section{padding:60px 15px}.countdown-card{padding:35px 13px}.countdown{gap:12px}.countdown strong{font-size:30px}.countdown span{font-size:7px}.surprise-section{padding:75px 17px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-/* Password welcome screen */
-body.locked{overflow:hidden}
-body.locked main,body.locked .top-nav{visibility:hidden}
+/* Password & release timer welcome screens */
+body.locked,body.timer-locked{overflow:hidden}
+body.locked main,body.locked .top-nav,body.timer-locked main,body.timer-locked .top-nav{visibility:hidden}
+body.timer-locked .password-gate:not(.timer-gate){display:none}
 .password-gate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;overflow-y:auto;background:radial-gradient(ellipse at 50% 35%,#ffe4ee 0,#f9c4d7 52%,#f1a7c2 100%);color:#5c2239;text-align:center}
+.timer-gate{z-index:40}
 .password-gate[hidden]{display:none}
 .gate-card{width:min(100%,460px);padding:clamp(30px,7vw,55px);border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);backdrop-filter:blur(12px);box-shadow:0 24px 70px rgba(176,84,118,.22)}
+.timer-card{width:min(100%,520px)}
+.timer-countdown{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,22px);margin:26px 0 22px}
+.timer-countdown div{display:grid;gap:4px;min-width:56px;padding:12px 10px;background:rgba(255,255,255,.72);border:1px solid #f2bdd1;border-radius:4px}
+.timer-countdown strong{font:500 clamp(26px,5vw,38px) "Playfair Display",serif;color:#b83766;line-height:1}
+.timer-countdown span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8b4d65;font-weight:600}
+.timer-countdown>b{color:#c9527d;font-weight:400;font-size:20px;margin-top:-6px}
+@media(max-width:480px){.timer-countdown{gap:6px}.timer-countdown div{min-width:48px;padding:10px 6px}.timer-countdown>b{font-size:15px}}
 .gate-heart{font:50px Georgia,serif;color:#d94f7f;margin-bottom:12px}
 .gate-card .eyebrow{color:#9d3d61}
 .gate-card h1{font-size:clamp(44px,9vw,66px);margin:15px 0}

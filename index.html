@@ -9,9 +9,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
-<body class="locked">
+<body class="locked timer-locked">
+  <section class="password-gate timer-gate" id="timerGate" aria-labelledby="timerGateTitle">
+    <div class="gate-card timer-card">
+      <div class="gate-heart">♡</div>
+      <p class="eyebrow">A little surprise is waiting</p>
+      <h1 id="timerGateTitle">For my <em>Anku.</em></h1>
+      <p>Our little story opens on <strong>11 December 2026 at 7:25 PM IST</strong>.</p>
+      <div class="timer-countdown" aria-live="polite">
+        <div><strong id="timerDays">—</strong><span>Days</span></div><b>:</b>
+        <div><strong id="timerHours">—</strong><span>Hours</span></div><b>:</b>
+        <div><strong id="timerMinutes">—</strong><span>Minutes</span></div><b>:</b>
+        <div><strong id="timerSeconds">—</strong><span>Seconds</span></div>
+      </div>
+      <small>Stay right here — it will open automatically when the timer hits zero. ♡</small>
+    </div>
+  </section>
   <section class="password-gate" id="passwordGate" aria-labelledby="gateTitle">
     <div class="gate-card">
       <div class="gate-heart">♡</div>
@@ -158,8 +173,8 @@
       <a href="#home">Back to the beginning ↑</a>
     </footer>
   </main>
-  <script src="password-config.js?v=9"></script>
-  <script src="config-loader.js?v=9"></script>
-  <script src="script.js?v=9"></script>
+  <script src="password-config.js?v=13"></script>
+  <script src="config-loader.js?v=13"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
