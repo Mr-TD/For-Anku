@@ -19,7 +19,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
 
     steps:
@@ -29,11 +29,13 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Generate password configuration
+      - name: Generate and validate password configuration
         env:
-          LOVE_KEY: ${{ secrets.LOVE_KEY }}
+          LOVE_KEY: \${{ secrets.LOVE_KEY }}
         run: |
-          node -e 'const fs = require("fs"); const key = process.env.LOVE_KEY; if (!key) { throw new Error("Missing repository Actions secret: LOVE_KEY"); } fs.writeFileSync("password-config.js", "window.LOVE_KEY = " + JSON.stringify(key) + ";\\n");'
+          node -e 'const fs = require("fs"); const key = process.env.LOVE_KEY; if (!key) { throw new Error("Missing repository Actions secret: LOVE_KEY"); } fs.writeFileSync("password-config.js", "window.LOVE_KEY = " + JSON.stringify(key) + ";\n");'
+          node --check password-config.js
+          test -s password-config.js
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
