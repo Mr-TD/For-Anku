@@ -31,7 +31,7 @@ jobs:
         env:
           LOVE_KEY: ${{ secrets.LOVE_KEY }}
         run: |
-          node -e 'const fs = require("fs"); const key = process.env.LOVE_KEY; if (!key) { throw new Error("Add LOVE_KEY in repository Actions secrets before deploying."); } fs.writeFileSync("password-config.js", "window.LOVE_KEY = " + JSON.stringify(key) + ";\\n");'
+          node -e 'const fs = require("fs"); const key = process.env.LOVE_KEY; if (!key) { throw new Error("Add LOVE_KEY in repository Actions secrets before deploying."); } fs.writeFileSync("password-config.js", "window.LOVE_KEY = " + JSON.stringify(key) + ";\n");'
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
