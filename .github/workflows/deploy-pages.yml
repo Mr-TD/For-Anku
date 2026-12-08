@@ -28,11 +28,41 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Generate password config from GitHub Secrets
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          LOVE_KEY: ${{ secrets.LOVE_KEY }}
+          SURPRISE_PASSWORD: ${{ secrets.SURPRISE_PASSWORD }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const sitePassword = (process.env.SITE_PASSWORD || process.env.LOVE_KEY || "").trim();
+            const surprisePassword = (process.env.SURPRISE_PASSWORD || "").trim();
+            if (!sitePassword) {
+              throw new Error("Missing GitHub Actions secret: SITE_PASSWORD (or LOVE_KEY)");
+            }
+            if (!surprisePassword) {
+              throw new Error("Missing GitHub Actions secret: SURPRISE_PASSWORD");
+            }
+            fs.writeFileSync("password-config.js", "window.APP_CONFIG = " + JSON.stringify({ sitePassword, surprisePassword }) + ";\n");
+          '
+
       - name: Validate site files
         run: |
+          rm -f .env
           test -s index.html
+          test -s surprise.html
+          test -s style.css
+          test -s config-loader.js
           test -s script.js
+          test -s surprise.js
+          test -s password-config.js
+          test -s surprise-pages.json
+          node --check password-config.js
+          node --check config-loader.js
           node --check script.js
+          node --check surprise.js
+          node -e 'JSON.parse(require("fs").readFileSync("surprise-pages.json", "utf8"))'
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3

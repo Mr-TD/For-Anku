@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7bfd2">
+  <meta name="description" content="Secret surprise pages made with love for Ankita.">
+  <title>For Anku — Secret Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body class="locked surprise-page-body">
+  <section class="password-gate" id="surprisePageGate" aria-labelledby="surpriseGateTitle">
+    <div class="gate-card">
+      <div class="gate-heart">♥</div>
+      <p class="eyebrow">Just one more secret</p>
+      <h1 id="surpriseGateTitle">For my <em>Anku.</em></h1>
+      <p>Enter our surprise secret word to open these pages.</p>
+      <form id="surpriseGateForm">
+        <label class="sr-only" for="surprisePagePassword">Surprise password</label>
+        <input id="surprisePagePassword" type="password" placeholder="Enter surprise secret word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        <button type="submit">Open pages <span>♡</span></button>
+        <p class="gate-error" id="surpriseGateError" role="alert" aria-live="polite"></p>
+      </form>
+      <small><a class="gate-back-link" href="index.html#surprise">← Back to our story</a></small>
+    </div>
+  </section>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <nav class="top-nav reader-nav">
+    <a class="brand" href="index.html" aria-label="Back to our story">A <span>♡</span> D</a>
+    <a class="reader-back" href="index.html#surprise">← Back to our story</a>
+  </nav>
+
+  <main class="surprise-reader">
+    <div class="reader-shell">
+      <div class="reader-card">
+        <div class="tape tape-left"></div>
+        <div class="tape tape-right"></div>
+        <div class="reader-top">
+          <span class="eyebrow">Just for you, Anku</span>
+          <span class="pager-status" id="pageIndicator">Loading pages…</span>
+        </div>
+        <div class="reader-heart">♥</div>
+        <div id="surprisePageContent" aria-live="polite"></div>
+        <div class="note-pager" id="notePager">
+          <button class="pager-button" id="prevPageBtn" type="button">← Previous</button>
+          <button class="pager-button pager-next" id="nextPageBtn" type="button">Next page →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="password-config.js?v=12"></script>
+  <script src="config-loader.js?v=12"></script>
+  <script src="surprise.js?v=12"></script>
+</body>
+</html>
+
