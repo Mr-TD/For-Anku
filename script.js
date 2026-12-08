@@ -1,25 +1,23 @@
-// Password gate: LOVE_KEY is injected at build time from GitHub Actions secrets.
+// Simple password gate for the For Anku story.
 const passwordGate = document.getElementById("passwordGate");
 const passwordForm = document.getElementById("passwordForm");
 const passwordInput = document.getElementById("sitePassword");
 const gateError = document.getElementById("gateError");
-const expectedPassword = window.LOVE_KEY;
+const expectedPassword = "kuku";
 
 function unlockStory() {
   document.body.classList.remove("locked");
   passwordGate.hidden = true;
   sessionStorage.setItem("anku-story-unlocked", "yes");
 }
+
 if (sessionStorage.getItem("anku-story-unlocked") === "yes") {
   unlockStory();
 }
+
 passwordForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!expectedPassword) {
-    gateError.textContent = "The secret word hasn't been configured yet. Please try again later.";
-    return;
-  }
-  if (passwordInput.value === expectedPassword) {
+  if (passwordInput.value.trim() === expectedPassword) {
     gateError.textContent = "";
     unlockStory();
   } else {
@@ -28,5 +26,3 @@ passwordForm.addEventListener("submit", (event) => {
     passwordInput.focus();
   }
 });
-
-[object Object]
