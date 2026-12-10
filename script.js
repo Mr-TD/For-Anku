@@ -1,9 +1,7 @@
-// Main storybook page script: password gate, melody, countdown, scroll reveal, and surprise redirect.
+// Main storybook page script: password gate, melody, scroll reveal, and surprise redirect.
 const {
   STORY_UNLOCK_KEY,
   SURPRISE_UNLOCK_KEY,
-  isReleased,
-  initReleaseTimer,
   getSavedFlag,
   saveFlag,
   loadAppConfig,
@@ -24,7 +22,6 @@ function showVisibleReveals() {
 }
 
 function unlockStory() {
-  if (!isReleased()) return;
   document.body.classList.remove("locked");
   if (passwordGate) {
     passwordGate.hidden = true;
@@ -36,7 +33,6 @@ function unlockStory() {
 if (passwordForm) {
   passwordForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!isReleased()) return;
     const entered = passwordInput ? passwordInput.value.trim() : "";
     const { sitePassword } = await loadAppConfig();
 
@@ -60,13 +56,11 @@ if (passwordForm) {
   });
 }
 
-initReleaseTimer(() => {
-  if (getSavedFlag(STORY_UNLOCK_KEY)) {
-    unlockStory();
-  } else {
-    loadAppConfig();
-  }
-});
+if (getSavedFlag(STORY_UNLOCK_KEY)) {
+  unlockStory();
+} else {
+  loadAppConfig();
+}
 
 // A gentle, original Web Audio melody (no external music file or copyright issues).
 // Browsers require a tap before audio can start.
@@ -128,38 +122,6 @@ async function toggleMusic() {
 if (musicToggle) {
   musicToggle.addEventListener("click", toggleMusic);
 }
-
-// Wedding countdown: 26 January 2027, local device time.
-function updateCountdown() {
-  const target = new Date(2027, 0, 26, 0, 0, 0);
-  const now = new Date();
-  let diff = target.getTime() - now.getTime();
-  const daysEl = document.getElementById("days");
-  const hoursEl = document.getElementById("hours");
-  const minutesEl = document.getElementById("minutes");
-  const secondsEl = document.getElementById("seconds");
-  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-  if (diff <= 0) {
-    const noteEl = document.getElementById("countdownNote");
-    if (noteEl) noteEl.textContent = "Our next chapter is here. ♡";
-    [daysEl, hoursEl, minutesEl, secondsEl].forEach((el) => {
-      el.textContent = "0";
-    });
-    return;
-  }
-  const day = 86400000, hour = 3600000, minute = 60000;
-  const days = Math.floor(diff / day); diff %= day;
-  const hours = Math.floor(diff / hour); diff %= hour;
-  const minutes = Math.floor(diff / minute);
-  const seconds = Math.floor((diff % minute) / 1000);
-  daysEl.textContent = days;
-  hoursEl.textContent = String(hours).padStart(2, "0");
-  minutesEl.textContent = String(minutes).padStart(2, "0");
-  secondsEl.textContent = String(seconds).padStart(2, "0");
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
 
 // Reveal sections as they enter the screen.
 const revealItems = document.querySelectorAll(".reveal");

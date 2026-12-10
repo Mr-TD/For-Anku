@@ -1,8 +1,6 @@
 // Dedicated surprise pages viewer backed by surprise-pages.json and second password gate.
 const {
   SURPRISE_UNLOCK_KEY,
-  isReleased,
-  initReleaseTimer,
   getSavedFlag,
   saveFlag,
   loadAppConfig,
@@ -210,7 +208,6 @@ function renderPage(index) {
 }
 
 async function openReader() {
-  if (!isReleased()) return;
   document.body.classList.remove("locked");
   if (surprisePageGate) {
     surprisePageGate.hidden = true;
@@ -243,7 +240,6 @@ document.addEventListener("keydown", (event) => {
 if (surpriseGateForm) {
   surpriseGateForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!isReleased()) return;
     const entered = surprisePagePassword ? surprisePagePassword.value.trim() : "";
     const { surprisePassword } = await loadAppConfig();
 
@@ -267,10 +263,8 @@ if (surpriseGateForm) {
   });
 }
 
-initReleaseTimer(() => {
-  if (getSavedFlag(SURPRISE_UNLOCK_KEY)) {
-    openReader();
-  } else {
-    loadAppConfig();
-  }
-});
+if (getSavedFlag(SURPRISE_UNLOCK_KEY)) {
+  openReader();
+} else {
+  loadAppConfig();
+}
